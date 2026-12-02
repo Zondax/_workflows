@@ -156,7 +156,12 @@ jobs:
           fi
       - name: Install rust-src component
         if: ${{ inputs.has-rust }}
-        run: rustup component add rust-src --toolchain ${{ inputs.rust-version }}-x86_64-unknown-linux-gnu
+        # The builder image pins the device toolchain through RUSTUP_TOOLCHAIN, and
+        # -Zbuild-std needs rust-src for that toolchain. Fall back to rust-version
+        # for images that do not set it.
+        run: |
+          toolchain="${RUSTUP_TOOLCHAIN:-${{ inputs.rust-version }}}"
+          rustup toolchain install "$toolchain" --profile minimal --component rust-src
       - name: Build Standard app
         id: build
         shell: bash -l {0}
@@ -325,7 +330,12 @@ jobs:
           fi
       - name: Install rust-src component
         if: ${{ inputs.has-rust }}
-        run: rustup component add rust-src --toolchain ${{ inputs.rust-version }}-x86_64-unknown-linux-gnu
+        # The builder image pins the device toolchain through RUSTUP_TOOLCHAIN, and
+        # -Zbuild-std needs rust-src for that toolchain. Fall back to rust-version
+        # for images that do not set it.
+        run: |
+          toolchain="${RUSTUP_TOOLCHAIN:-${{ inputs.rust-version }}}"
+          rustup toolchain install "$toolchain" --profile minimal --component rust-src
       - name: Build NanoS
         shell: bash -l {0}
         run: |
@@ -464,7 +474,12 @@ jobs:
           fi
       - name: Install rust-src component
         if: ${{ inputs.has-rust }}
-        run: rustup component add rust-src --toolchain ${{ inputs.rust-version }}-x86_64-unknown-linux-gnu
+        # The builder image pins the device toolchain through RUSTUP_TOOLCHAIN, and
+        # -Zbuild-std needs rust-src for that toolchain. Fall back to rust-version
+        # for images that do not set it.
+        run: |
+          toolchain="${RUSTUP_TOOLCHAIN:-${{ inputs.rust-version }}}"
+          rustup toolchain install "$toolchain" --profile minimal --component rust-src
       - name: Build NanoSP
         shell: bash -l {0}
         run: |
@@ -603,7 +618,12 @@ jobs:
           fi
       - name: Install rust-src component
         if: ${{ inputs.has-rust }}
-        run: rustup component add rust-src --toolchain ${{ inputs.rust-version }}-x86_64-unknown-linux-gnu
+        # The builder image pins the device toolchain through RUSTUP_TOOLCHAIN, and
+        # -Zbuild-std needs rust-src for that toolchain. Fall back to rust-version
+        # for images that do not set it.
+        run: |
+          toolchain="${RUSTUP_TOOLCHAIN:-${{ inputs.rust-version }}}"
+          rustup toolchain install "$toolchain" --profile minimal --component rust-src
       - name: Build Stax
         shell: bash -l {0}
         run: |
@@ -741,7 +761,12 @@ jobs:
           fi
       - name: Install rust-src component
         if: ${{ inputs.has-rust }}
-        run: rustup component add rust-src --toolchain ${{ inputs.rust-version }}-x86_64-unknown-linux-gnu
+        # The builder image pins the device toolchain through RUSTUP_TOOLCHAIN, and
+        # -Zbuild-std needs rust-src for that toolchain. Fall back to rust-version
+        # for images that do not set it.
+        run: |
+          toolchain="${RUSTUP_TOOLCHAIN:-${{ inputs.rust-version }}}"
+          rustup toolchain install "$toolchain" --profile minimal --component rust-src
       - name: Build Flex
         shell: bash -l {0}
         run: |
@@ -879,7 +904,12 @@ jobs:
           fi
       - name: Install rust-src component
         if: ${{ inputs.has-rust }}
-        run: rustup component add rust-src --toolchain ${{ inputs.rust-version }}-x86_64-unknown-linux-gnu
+        # The builder image pins the device toolchain through RUSTUP_TOOLCHAIN, and
+        # -Zbuild-std needs rust-src for that toolchain. Fall back to rust-version
+        # for images that do not set it.
+        run: |
+          toolchain="${RUSTUP_TOOLCHAIN:-${{ inputs.rust-version }}}"
+          rustup toolchain install "$toolchain" --profile minimal --component rust-src
       - name: Build Apex P
         shell: bash -l {0}
         run: |
