@@ -38,7 +38,7 @@ jobs:
             apt-get install -y bear sudo
           fi
       - name: Generate compilation database
-        run: bear -- make -j BOLOS_SDK="$NANOSP_SDK"
+        run: bear -- make -j BOLOS_SDK="$NANOSP_SDK" TARGET=nanos2
       - name: Setup python
         if: ${{ !inputs.use_latest_builder }}
         uses: actions/setup-python@v5
