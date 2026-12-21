@@ -26,7 +26,10 @@ jobs:
       options: --user ${{ needs.configure.outputs.uid_gid }}
     env:
       SDK_VARNAME: NANOSP_SDK
-      BOLOS_SDK: /opt/nanosplus-secure-sdk
+      # Since ledger-app-builder 5.9.4 every device but Nano S shares one SDK checkout
+      # that has no `.target` file, so TARGET has to be given along with BOLOS_SDK.
+      BOLOS_SDK: /opt/ledger-secure-sdk
+      TARGET: nanos2
     outputs:
       version: ${{ steps.store-version.outputs.version }}
     steps:

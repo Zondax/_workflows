@@ -117,7 +117,10 @@ jobs:
       image: zondax/ledger-app-builder:latest
       options: --user root
       env:
-        BOLOS_SDK: ${{ inputs.has-nanos && '/opt/nanos-secure-sdk' || '/opt/nanosplus-secure-sdk' }}
+        # Since ledger-app-builder 5.9.4 every device but Nano S shares one SDK checkout
+        # that has no `.target` file, so TARGET has to be given along with BOLOS_SDK.
+        BOLOS_SDK: ${{ inputs.has-nanos && '/opt/nanos-secure-sdk' || '/opt/ledger-secure-sdk' }}
+        TARGET: ${{ inputs.has-nanos && 'nanos' || 'nanos2' }}
         HOME: /root
         CARGO_HOME: ${{ needs.setup.outputs.cargo_home }}
         RUSTUP_HOME: ${{ needs.setup.outputs.rustup_home }}
@@ -166,6 +169,9 @@ jobs:
         id: build
         shell: bash -l {0}
         run: |
+          # `bash -l {0}` does not stop on errors: without this a failed build still
+          # reached the size line below and the job reported success.
+          set -e
           make PRODUCTION_BUILD=0
           echo "size=$(python3 deps/ledger-zxlib/scripts/getSize.py ${{ inputs.has-nanos && 's' || 's2' }})" >> $GITHUB_OUTPUT
 
@@ -435,7 +441,8 @@ jobs:
       image: zondax/ledger-app-builder:latest
       options: --user root
       env:
-        BOLOS_SDK: /opt/nanosplus-secure-sdk
+        BOLOS_SDK: /opt/ledger-secure-sdk
+        TARGET: nanos2
         HOME: /root
         CARGO_HOME: ${{ needs.setup.outputs.cargo_home }}
         RUSTUP_HOME: ${{ needs.setup.outputs.rustup_home }}
@@ -579,7 +586,8 @@ jobs:
       image: zondax/ledger-app-builder:latest
       options: --user root
       env:
-        BOLOS_SDK: /opt/stax-secure-sdk
+        BOLOS_SDK: /opt/ledger-secure-sdk
+        TARGET: stax
         HOME: /root
         CARGO_HOME: ${{ needs.setup.outputs.cargo_home }}
         RUSTUP_HOME: ${{ needs.setup.outputs.rustup_home }}
@@ -722,7 +730,8 @@ jobs:
       image: zondax/ledger-app-builder:latest
       options: --user root
       env:
-        BOLOS_SDK: /opt/flex-secure-sdk
+        BOLOS_SDK: /opt/ledger-secure-sdk
+        TARGET: flex
         HOME: /root
         CARGO_HOME: ${{ needs.setup.outputs.cargo_home }}
         RUSTUP_HOME: ${{ needs.setup.outputs.rustup_home }}
@@ -865,7 +874,8 @@ jobs:
       image: zondax/ledger-app-builder:latest
       options: --user root
       env:
-        BOLOS_SDK: /opt/apex-secure-sdk
+        BOLOS_SDK: /opt/ledger-secure-sdk
+        TARGET: apex_p
         HOME: /root
         CARGO_HOME: ${{ needs.setup.outputs.cargo_home }}
         RUSTUP_HOME: ${{ needs.setup.outputs.rustup_home }}
